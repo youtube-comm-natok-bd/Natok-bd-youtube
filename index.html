@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নাটক+ - সেরা বাংলা নাটক স্ট্রিমিং</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ef4444 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.3);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(#000, #000) padding-box,
+                        linear-gradient(135deg, #ef4444, #ec4899) border-box;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    
+    <!-- Auto Redirect Overlay -->
+    <div id="redirectOverlay" class="fixed inset-0 bg-black/98 backdrop-blur-lg z-[9999] flex items-center justify-center overflow-hidden">
+        <!-- Background Animation -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        </div>
+
+        <div class="text-center px-4 relative z-10 animate-fade-in">
+            <div class="mb-8">
+                <h1 class="text-6xl md:text-7xl font-black text-gradient mb-4 drop-shadow-lg">
+                    নাটক+
+                </h1>
+                <p class="text-xl md:text-2xl text-white font-bold mb-6">পুরো নাটক লোডিং...</p>
+            </div>
+            
+            <div class="relative w-40 h-40 md:w-48 md:h-48 mx-auto mb-8">
+                <div class="absolute inset-0 bg-gradient-to-r from-red-600 to-pink-600 rounded-full animate-spin" style="animation-duration: 3s;"></div>
+                <div class="absolute inset-1 bg-black rounded-full flex items-center justify-center">
+                    <span class="text-6xl md:text-7xl font-black text-gradient" id="countdown">3</span>
+                </div>
+            </div>
+
+            <p class="text-gray-300 mb-10 text-base md:text-lg max-w-md mx-auto">সিস্টেম তৈরি হচ্ছে, একটু অপেক্ষা করুন... ⏳</p>
+
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button onclick="openLinkNow()" class="btn-glow bg-gradient-to-r from-red-600 to-pink-600 px-8 py-3 md:py-4 rounded-full font-bold text-white transition-all">
+                    এখনই যান ▶
+                </button>
+                <button onclick="skipRedirect()" class="btn-glow bg-gradient-to-r from-gray-700 to-gray-800 px-8 py-3 md:py-4 rounded-full font-bold text-white transition-all border border-gray-600">
+                    স্কিপ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-black/90 backdrop-blur-xl border-b border-red-600/20">
+        <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl md:text-3xl">🎬</span>
+                <h1 class="text-2xl md:text-3xl font-black text-gradient">নাটক+</h1>
+            </div>
+            <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="btn-glow bg-gradient-to-r from-red-600 to-pink-600 px-4 md:px-6 py-2 rounded-full font-bold text-white hover:scale-105 transition-all text-xs md:text-sm">
+                শুরু করুন
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen bg-gradient-to-b from-gray-900 via-black to-black flex items-center justify-center overflow-hidden p-4">
+        <div class="absolute inset-0 opacity-40">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-duration: 4s;"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-duration: 5s; animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-60 h-60 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-duration: 6s; animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-3xl animate-fade-in">
+            <h2 class="text-5xl md:text-7xl font-black mb-6 leading-tight drop-shadow-lg">
+                সেরা বাংলা <span class="text-gradient">নাটক</span><br/>এক জায়গায়
+            </h2>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">হাজারো জনপ্রিয় নাটক দেখুন, শুধুমাত্র আপনার জন্য পছন্দের তালিকা তৈরি করুন</p>
+            
+            <div class="gradient-border rounded-3xl p-8 md:p-10 mb-10 backdrop-blur-md max-w-md mx-auto">
+                <div class="flex items-center gap-2 justify-center mb-4">
+                    <span class="text-xl">⏰</span>
+                    <span class="text-sm font-bold text-yellow-300">সীমিত সময়ের বিশেষ অফার</span>
+                </div>
+                <div class="text-4xl md:text-5xl font-black text-gradient" id="timer">72:00:00</div>
+                <p class="text-gray-400 text-sm mt-2">এই অফার শেষ হওয়ার আগে যোগ দিন</p>
+            </div>
+
+            <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="btn-glow inline-flex items-center gap-2 bg-gradient-to-r from-red-600 via-red-500 to-pink-600 px-8 md:px-12 py-4 md:py-5 rounded-full font-bold text-white text-base md:text-lg shadow-2xl">
+                ▶ এখনই শুরু করুন
+            </a>
+            
+            <p class="text-gray-400 text-sm mt-6">✨ কোন ক্রেডিট কার্ডের প্রয়োজন নেই</p>
+        </div>
+    </section>
+
+    <!-- Featured Dramas -->
+    <section class="py-20 px-4 bg-gradient-to-b from-black via-gray-950 to-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl md:text-5xl font-black mb-4">🎭 জনপ্রিয় নাটক সমূহ</h3>
+                <p class="text-gray-400">আমাদের সবচেয়ে দেখা বাংলা ড্রামা সিরিজ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16">
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.5</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">শাহরুখের গল্প</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">💕 রোমান্স সিরিজ</p>
+                </a>
+
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.7</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">নাটকীয় প্রেম</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">🎭 ড্রামা সিরিজ</p>
+                </a>
+
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #1e40af 0%, #06b6d4 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.3</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">জীবনের খেলা</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">🌍 সামাজিক নাটক</p>
+                </a>
+
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #6d28d9 0%, #ec4899 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.6</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">হৃদয়ের ডাক</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">💕 রোমান্স সিরিজ</p>
+                </a>
+
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #15803d 0%, #84cc16 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.4</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">পরিবারের বন্ধন</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">👨‍👩‍👧‍👦 পারিবারিক নাটক</p>
+                </a>
+
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="group cursor-pointer card-hover">
+                    <div class="relative h-48 md:h-72 rounded-2xl overflow-hidden mb-4 shadow-2xl" style="background: linear-gradient(135deg, #991b1b 0%, #f97316 100%)">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all flex items-end p-4">
+                            <div>
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span>⭐</span>
+                                    <span class="text-sm font-bold text-yellow-300">8.8</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-white">শহরের রহস্য</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">🔍 থ্রিলার সিরিজ</p>
+                </a>
+            </div>
+
+            <div class="text-center">
+                <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="btn-glow inline-block bg-gradient-to-r from-red-600 to-pink-600 px-10 py-4 rounded-full font-bold text-white text-lg hover:scale-105">
+                    সব নাটক দেখুন →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 px-4 bg-gradient-to-b from-black via-gray-950 to-black">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="text-4xl md:text-5xl font-black mb-16 text-center">🌟 কেন আমাদের বেছে নিবেন?</h3>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="card-hover gradient-border rounded-2xl p-8 backdrop-blur-sm bg-white/5">
+                    <div class="text-4xl mb-4">🎬</div>
+                    <h4 class="text-xl font-bold mb-3 text-gradient">লাখো সিনেমা</h4>
+                    <p class="text-gray-400">বাংলা ভাষার সবচেয়ে বড় নাটক এবং সিনেমা লাইব্রেরি</p>
+                </div>
+                <div class="card-hover gradient-border rounded-2xl p-8 backdrop-blur-sm bg-white/5">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h4 class="text-xl font-bold mb-3 text-gradient">এইচডি মানের</h4>
+                    <p class="text-gray-400">ক্রিস্টাল ক্লিয়ার মানের ভিডিও এবং অডিও অভিজ্ঞতা</p>
+                </div>
+                <div class="card-hover gradient-border rounded-2xl p-8 backdrop-blur-sm bg-white/5">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h4 class="text-xl font-bold mb-3 text-gradient">অফলাইন দেখুন</h4>
+                    <p class="text-gray-400">ডাউনলোড করে যেকোনো সময়, যেকোনো জায়গায় দেখুন</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Footer -->
+    <section class="py-24 px-4 bg-gradient-to-b from-black to-gray-950 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+            <h2 class="text-5xl md:text-6xl font-black mb-6 drop-shadow-lg">আপনার প্রিয় নাটক এখন একটি ক্লিকে</h2>
+            <p class="text-gray-300 mb-12 text-lg leading-relaxed">হাজারো পছন্দের বাংলা নাটক, সিনেমা এবং ওয়েব সিরিজ এক প্ল্যাটফর্মে উপভোগ করুন</p>
+            
+            <a href="https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47" target="_blank" class="btn-glow inline-block bg-gradient-to-r from-red-600 via-pink-600 to-purple-600 px-10 md:px-16 py-4 md:py-5 rounded-full font-bold text-white text-lg shadow-2xl mb-8 hover:scale-110">
+                🚀 বিনামূল্যে ট্রায়াল শুরু করুন
+            </a>
+
+            <div class="space-y-2 text-gray-400 text-sm">
+                <p>✅ কোন ক্রেডিট কার্ডের প্রয়োজন নেই</p>
+                <p>✅ যেকোনো সময় বাতিল করতে পারেন</p>
+                <p>✅ সব ডিভাইসে দেখুন</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-red-600/20 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <p class="font-bold text-white mb-2">🎬 নাটক+</p>
+                    <p class="text-gray-400 text-sm">সেরা বাংলা নাটক স্ট্রিমিং</p>
+                </div>
+                <div>
+                    <p class="font-bold text-white mb-3">বিভাগ</p>
+                    <ul class="text-gray-400 text-sm space-y-1">
+                        <li>সব সিরিজ</li>
+                        <li>রোমান্স</li>
+                        <li>ড্রামা</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-bold text-white mb-3">সহায়তা</p>
+                    <ul class="text-gray-400 text-sm space-y-1">
+                        <li>যোগাযোগ</li>
+                        <li>সাহায্য</li>
+                        <li>ফিডব্যাক</li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-bold text-white mb-3">আইনি</p>
+                    <ul class="text-gray-400 text-sm space-y-1">
+                        <li>শর্তাবলী</li>
+                        <li>গোপনীয়তা</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">© 2026 নাটক+ - সকল অধিকার সংরক্ষিত | Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let redirectCountdown = 3;
+        const affiliateLink = 'https://typicallyuncovernull.com/kkcvw1bcax?key=bd04c0e74f67928e13ec747273ae8e47';
+
+        // Redirect countdown - direct redirect to avoid popup blocker
+        const countdownInterval = setInterval(() => {
+            document.getElementById('countdown').textContent = redirectCountdown;
+            redirectCountdown--;
+            
+            if (redirectCountdown < 0) {
+                clearInterval(countdownInterval);
+                // Direct redirect - no popup blocker
+                window.location.href = affiliateLink;
+            }
+        }, 1000);
+
+        // Open link immediately
+        function openLinkNow() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            window.location.href = affiliateLink; // Direct redirect
+        }
+
+        // Skip redirect
+        function skipRedirect() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            const overlay = document.getElementById('redirectOverlay');
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 300);
+        }
+
+        // Add event listener to all affiliate links for faster opening
+        document.addEventListener('click', function(event) {
+            const link = event.target.closest('a[href*="typicallyuncovernull.com"]');
+            if (link) {
+                event.preventDefault();
+                window.open(link.href, '_blank', 'noopener,noreferrer');
+            }
+        });
+
+        // Timer for offer countdown (starts at 72 hours)
+        let timeLeft = 72 * 3600; // 72 hours in seconds
+        
+        const timerInterval = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                
+                const hours = Math.floor(timeLeft / 3600);
+                const minutes = Math.floor((timeLeft % 3600) / 60);
+                const seconds = timeLeft % 60;
+                
+                const timerElement = document.getElementById('timer');
+                if (timerElement) {
+                    timerElement.textContent = 
+                        `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+            }
+        }, 1000);
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Log page load
+        console.log('নাটক+ লোড হয়েছে ✨');
+    </script>
+</body>
+</html>
